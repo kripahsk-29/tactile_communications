@@ -39,6 +39,38 @@
     store.set('theme', dark ? 'dark' : 'light');
   });
 
+  /* ---------- Pause all decorative motion (floating doodles, badge, braille dots) ----------
+     Starts paused when the visitor's system asks for reduced motion. */
+  const motionBtn = document.getElementById('motion-toggle');
+  function applyMotion(paused) {
+    if (paused) root.setAttribute('data-motion', 'paused');
+    else root.removeAttribute('data-motion');
+    motionBtn.setAttribute('aria-pressed', String(paused));
+    motionBtn.setAttribute('aria-label', paused ? 'Play motion' : 'Pause motion');
+  }
+  const savedMotion = store.get('motion');
+  applyMotion(savedMotion ? savedMotion === 'paused'
+    : window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  motionBtn.addEventListener('click', () => {
+    const paused = root.getAttribute('data-motion') !== 'paused';
+    applyMotion(paused);
+    store.set('motion', paused ? 'paused' : 'playing');
+  });
+
+  /* ---------- Footer wordmark: each letter bounces on hover ----------
+     Decorative repeat of the site name, so it is hidden from screen readers. */
+  const word = document.querySelector('.footer-word');
+  if (word) {
+    const text = word.textContent;
+    word.textContent = '';
+    word.setAttribute('aria-hidden', 'true');
+    [...text].forEach((ch) => {
+      const s = document.createElement('span');
+      s.textContent = ch === ' ' ? ' ' : ch;
+      word.append(s);
+    });
+  }
+
   /* ---------- Header border on scroll ---------- */
   const header = document.querySelector('.site-header');
   const onScroll = () => header.classList.toggle('scrolled', window.scrollY > 8);
@@ -155,6 +187,33 @@
     { group: 'What We Carry', title: 'Head of Man', artist: 'Leonard Baskin', materials: 'Swell Paper, two different gradients', desc: '',
       photos: [
         { src: 'images/head-of-man-swell.jpg', alt: 'Two swell paper prints of a large rounded head side by side, made at two different gradients.' }
+      ] },
+
+    // LUAG Lab installation photos (Exhibition section)
+    { group: 'LUAG Lab', title: 'Welcome wall', materials: '',
+      desc: null,
+      photos: [
+        { src: 'images/lab-please-touch.jpg', alt: 'Gallery wall with two white panels titled Please Touch! and How Do We Make Tactiles?, a colorful raised squiggle painting between them, and a wooden shelf of accessibility books in the corner.' }
+      ] },
+    { group: 'LUAG Lab', title: 'The three methods', materials: '',
+      desc: 'One panel each for 3D Printing, Swell-Form, and Textiles, with touchable samples pinned to every panel, leading into How Do We Use Tactiles?',
+      photos: [
+        { src: 'images/lab-methods-wall.jpg', alt: 'Three colored panels in a row, green for 3D Printing with a blue 3D-printed relief, peach for Swell-Form with swell paper samples, and blue for Textiles with felt pieces, next to the white How Do We Use Tactiles? panel.' }
+      ] },
+    { group: 'LUAG Lab', title: 'Textiles up close', materials: '',
+      desc: 'The Textiles panel on embroidery and needle felting, with the hand embroidery swatches and Chicken Little clipped on for visitors to touch.',
+      photos: [
+        { src: 'images/lab-methods-textiles.jpg', alt: 'Angled view of the blue Textiles panel with an embroidered dandelion, the pink felt embroidery swatch, and the purple needle-felted Chicken Little clipped to it, with the Swell-Form and 3D Printing panels behind.' }
+      ] },
+    { group: 'LUAG Lab', title: 'Tactiles beside the originals', materials: '',
+      desc: 'Head of Man by Leonard Baskin and Every Cotton Ball is a Moment of Pain by Gary Graves, hung next to the swell paper, embroidered, and 3D tactiles we made of each.',
+      photos: [
+        { src: 'images/lab-how-we-use.jpg', alt: 'Wall with the How Do We Use Tactiles? panel, the framed original prints of a standing figure and a large head, and rows of swell paper, embroidered, and sculpted tactile versions clipped below them, plus a small pom-pom figure on a shelf.' }
+      ] },
+    { group: 'LUAG Lab', title: 'The whole room', materials: '',
+      desc: null,
+      photos: [
+        { src: 'images/lab-room.jpg', alt: 'Wide view of the gallery room under track lights, with the method panels on one wall, the artworks and tactiles on the other, orange and yellow bean bags, and a work table.' }
       ] }
   ];
 
@@ -162,13 +221,16 @@
   const $ = (id) => document.getElementById(id);
   let opener = null;
 
-  document.querySelectorAll('.card').forEach((card) => {
+  document.querySelectorAll('[data-item]').forEach((card) => {
     card.addEventListener('click', () => {
       const item = items[Number(card.dataset.item)];
       $('detail-group').textContent = item.group;
       $('detail-title').textContent = item.artist ? item.title + ' (after ' + item.artist + ')' : item.title;
-      $('detail-materials').textContent = 'Materials: ' + item.materials;
+      $('detail-materials').textContent = item.materials ? 'Materials: ' + item.materials : '';
+      $('detail-materials').hidden = !item.materials;
+      // desc: null means no description at all; '' still shows the placeholder
       $('detail-desc').textContent = item.desc || 'Description coming soon.';
+      $('detail-desc').hidden = item.desc === null;
 
       const art = $('detail-art');
       art.replaceChildren();

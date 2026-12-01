@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:ital,wght@0,400;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..800,0..100,0..1;1,9..144,300..800,0..100,0..1&family=Gochi+Hand&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=18">
+  <link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -313,7 +313,7 @@
               <article class="slide" aria-roledescription="slide" aria-label="1 of 3">
                 <div class="slide-mark mark-navy" aria-hidden="true">LUAG</div>
                 <div class="slide-body">
-                  <h4>Lehigh University Art Galleries</h4>
+                  <h3>Lehigh University Art Galleries</h3>
                   <p class="slide-person">Elise Schaffer, Coordinator of Museum Experience and Access</p>
                   <p>Our museum partner, guiding the tactiles for the gallery and the LUAG Lab installation.</p>
                 </div>
@@ -321,14 +321,14 @@
               <article class="slide" aria-roledescription="slide" aria-label="2 of 3">
                 <div class="slide-mark mark-lav" aria-hidden="true">LVCIL</div>
                 <div class="slide-body">
-                  <h4>Lehigh Valley Center for Independent Living</h4>
+                  <h3>Lehigh Valley Center for Independent Living</h3>
                   <p class="slide-person">Ashley Patete, Accessibility Coordinator</p>
                 </div>
               </article>
               <article class="slide" aria-roledescription="slide" aria-label="3 of 3">
                 <div class="slide-mark mark-butter" aria-hidden="true">CI</div>
                 <div class="slide-body">
-                  <h4>Lehigh University Office of Creative Inquiry</h4>
+                  <h3>Lehigh University Office of Creative Inquiry</h3>
                   <p class="slide-person">Creative Inquiry Impact Fellowship</p>
                   <p>Instrumental in guiding the project forward.</p>
                 </div>
@@ -359,6 +359,16 @@
           </div>
           <span class="exhibit-badge" aria-hidden="true">Please<br>Touch!</span>
         </div>
+
+        <!-- Installation photos: scroll sideways; each opens the detail view (items 6–10 in script.js) -->
+        <h3 class="lab-title reveal">Inside the LUAG Lab</h3>
+        <ul class="lab-photos reveal" role="list" aria-label="Photos of the LUAG Lab installation">
+          <li><button type="button" class="lab-photo" data-item="6"><img src="images/lab-please-touch.jpg" width="1600" height="1200" loading="lazy" alt=""><span class="lab-cap">Welcome wall</span></button></li>
+          <li><button type="button" class="lab-photo" data-item="7"><img src="images/lab-methods-wall.jpg" width="1600" height="1200" loading="lazy" alt=""><span class="lab-cap">The three methods</span></button></li>
+          <li><button type="button" class="lab-photo" data-item="8"><img src="images/lab-methods-textiles.jpg" width="1600" height="1200" loading="lazy" alt=""><span class="lab-cap">Textiles up close</span></button></li>
+          <li><button type="button" class="lab-photo" data-item="9"><img src="images/lab-how-we-use.jpg" width="1600" height="1200" loading="lazy" alt=""><span class="lab-cap">Tactiles beside the originals</span></button></li>
+          <li><button type="button" class="lab-photo" data-item="10"><img src="images/lab-room.jpg" width="1600" height="1200" loading="lazy" alt=""><span class="lab-cap">The whole room</span></button></li>
+        </ul>
       </div>
     </section>
 
@@ -434,6 +444,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=9"></script>
+  <script src="script.js?v=11"></script>
 </body>
 </html>
