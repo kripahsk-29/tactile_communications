@@ -282,9 +282,12 @@ main:focus { outline: none; }
   align-items: center;
 }
 .hero-title {
-  font-size: clamp(3rem, 7vw, 6.25rem);
+  /* The 11.5vw cap keeps "Communication" on one line on phones, even at the largest
+     text size; the title is still about 43px there. Wrapping is a last resort. */
+  font-size: min(clamp(3rem, 7vw, 6.25rem), 11.5vw);
   line-height: 0.95;
   letter-spacing: -0.03em;
+  overflow-wrap: break-word;
 }
 .hero-title em {
   font-style: italic;
@@ -877,6 +880,61 @@ html[data-motion="paused"] .motto-star { animation-play-state: paused !important
   animation: wiggle 3.5s ease-in-out infinite;
 }
 
+/* ---------- LUAG Lab photo strip: sideways scroll, each tile opens the detail view ---------- */
+.lab-title {
+  margin: clamp(3.5rem, 7vw, 5rem) 0 0;
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 100, "WONK" 1;
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: var(--ink);
+}
+.lab-photos {
+  list-style: none; margin: 0 -1rem; padding: 1.75rem 1.25rem 2.25rem;
+  display: flex; gap: clamp(1.25rem, 2.5vw, 2rem);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 1.25rem;
+}
+.lab-photos li { flex: 0 0 clamp(260px, 34vw, 400px); scroll-snap-align: start; }
+.lab-photo {
+  all: unset;
+  box-sizing: border-box;
+  cursor: zoom-in;
+  display: block; position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border: var(--outline);
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--white);
+  box-shadow: 8px 8px 0 var(--navy);
+  transform: rotate(-1.5deg);
+  transition: transform .45s var(--ease-bounce), box-shadow .45s var(--ease-bounce);
+}
+.lab-photos li:nth-child(even) .lab-photo { transform: rotate(1.5deg); }
+.lab-photo img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: none;
+  object-fit: cover;
+  transition: transform .6s var(--ease-bounce);
+}
+.lab-photos li .lab-photo:hover,
+.lab-photos li .lab-photo:focus-visible {
+  transform: translate(-3px, -8px) rotate(0deg) scale(1.02);
+  box-shadow: 12px 14px 0 var(--lav);
+}
+.lab-photo:hover img { transform: scale(1.06); }
+.lab-photo:focus-visible { outline: 3px solid var(--focus); outline-offset: 6px; }
+.lab-photos li .lab-photo:active { transform: translate(4px, 4px); box-shadow: 0 0 0 var(--navy); }
+.lab-cap {
+  position: absolute; left: 12px; bottom: 12px;
+  padding: 0.25rem 0.8rem;
+  border-radius: 999px;
+  background: var(--navy); color: var(--cream);
+  font-size: 0.85rem; font-weight: 700;
+}
+:root[data-theme="dark"] .lab-photo { box-shadow: 8px 8px 0 var(--butter); }
+
 /* ==========================================================
    PARTNERS
    ========================================================== */
@@ -978,7 +1036,7 @@ html[data-motion="paused"] .motto-star { animation-play-state: paused !important
 .mark-lav { background: var(--lav); color: var(--navy); }
 .mark-butter { background: var(--butter); color: var(--navy); }
 .slide-body { padding: clamp(1.5rem, 4vw, 3rem); align-self: center; }
-.slide-body h4 {
+.slide-body h3 {
   margin: 0 0 0.5rem;
   font-family: var(--font-display);
   font-variation-settings: "SOFT" 100, "WONK" 1;
@@ -1079,7 +1137,7 @@ html[data-motion="paused"] .motto-star { animation-play-state: paused !important
    RESPONSIVE
    ========================================================== */
 @media (max-width: 900px) {
-  .hero-grid { grid-template-columns: 1fr; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
   .hero-collage { height: clamp(300px, 80vw, 440px); max-width: 520px; width: 100%; margin-inline: auto; }
   .stamps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
