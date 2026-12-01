@@ -281,10 +281,11 @@ main:focus { outline: none; }
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
 }
+.hero-text { container-type: inline-size; }
 .hero-title {
-  /* The 11.5vw cap keeps "Communication" on one line on phones, even at the largest
-     text size; the title is still about 43px there. Wrapping is a last resort. */
-  font-size: min(clamp(3rem, 7vw, 6.25rem), 11.5vw);
+  /* "Communication" is 6.9–7.35em wide (the variable font widens at small sizes), so capping
+     the size at 12.5% of the column keeps it on one line at every width and text size. */
+  font-size: min(clamp(3rem, 7vw, 6.25rem), 12.5cqi);
   line-height: 0.95;
   letter-spacing: -0.03em;
   overflow-wrap: break-word;
